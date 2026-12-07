@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Story, Our Impact</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --paper: #fffefa;
+      --alt-bg: #eeeadf;
+      --sage: #78866a;
+      --green: #46583d;
+      --dark: #292e27;
+      --muted: #77766d;
+      --terracotta: #bd805d;
+      --border: #ded9cc;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--dark);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+    }
+    h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; line-height: 1.25; }
+    img, video { max-width: 100%; }
+
+    .container { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    section { padding: 80px 0; }
+    .section-alt { background: var(--alt-bg); }
+
+    .eyebrow {
+      color: var(--sage);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .section-title { font-size: clamp(32px, 5vw, 46px); margin: 10px 0; }
+    .section-intro { max-width: 700px; color: var(--muted); }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 25px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 9px;
+      background: var(--green);
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 5px;
+    }
+    .button:hover { background: var(--sage); }
+
+    /* NAVIGATION */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 254, 250, 0.97);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      min-height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--dark);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .brand img { width: 43px; height: 43px; object-fit: contain; }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .menu-toggle {
+      display: none;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 85% 25%, #bd805d25, transparent 30%),
+        radial-gradient(circle at 10% 90%, #78866a30, transparent 35%),
+        linear-gradient(135deg, #f5f2eb, #eeeadf);
+    }
+    .hero-content { max-width: 850px; padding: 80px 0; }
+    .hero-kicker {
+      color: var(--green);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+    .hero h1 { font-size: clamp(45px, 8vw, 78px); letter-spacing: -2px; }
+    .hero h1 span { color: var(--sage); }
+    .hero-description { max-width: 700px; color: var(--muted); font-size: 18px; }
+
+    /* TEAM */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 35px;
+    }
+    .team-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 27px;
+      box-shadow: 0 8px 25px #00000008;
+    }
+    .team-card h3 { font-size: 26px; margin: 8px 0; }
+    .team-role {
+      color: var(--terracotta);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    .team-card h4 { margin: 20px 0 8px; font-size: 13px; }
+    .team-bio { color: var(--muted); font-size: 14px; }
+    .personal-bio {
+      background: #f5f2eb;
+      padding: 17px;
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 15px;
+    }
+    .team-motto {
+      font-style: italic;
+      color: var(--green);
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .team-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .team-list li { margin-bottom: 4px; }
+    .team-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .team-tags span {
+      background: #edf0e8;
+      color: var(--green);
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .team-tags.soft span { background: #f4e9df; color: #8d5d42; }
+    .linkedin-link {
+      display: inline-block;
+      margin-top: 20px;
+      margin-right: 15px;
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .linkedin-link:hover { color: var(--terracotta); }
+
+    /* BIG IDEA */
+    .big-idea { background: var(--green); color: white; text-align: center; }
+    .big-idea .eyebrow { color: #d9e1d0; }
+    .big-idea h2 { max-width: 900px; margin: 20px auto; font-size: clamp(30px, 5vw, 48px); }
+    .big-idea p { max-width: 650px; margin: auto; color: #e2e8dc; }
+
+    /* APP */
+    .app-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+    .app-logo {
+      min-height: 300px;
+      background: #e9ede3;
+      border: 1px dashed #a9b59b;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      padding: 25px;
+    }
+    .app-logo img { max-height: 250px; object-fit: contain; }
+    .app-copy p { color: var(--muted); }
+
+    /* SHOWCASE */
+    .showcase-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 25px;
+      margin-top: 25px;
+    }
+    .showcase-card img {
+      width: 100%;
+      max-height: 430px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+    .showcase-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .demo-video {
+      width: 100%;
+      max-height: 550px;
+      background: #222;
+      border-radius: 12px;
+    }
+
+    /* JOURNEY */
+    .journey-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+    }
+    .journey-card {
+      background: var(--paper);
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+    }
+    .journey-number {
+      color: var(--terracotta);
+      font-family: "Playfair Display", serif;
+      font-size: 35px;
+    }
+    .journey-card p { color: var(--muted); font-size: 14px; }
+
+    /* IMPACT */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .impact-statement {
+      margin-top: 30px;
+      padding: 30px;
+      background: var(--paper);
+      border-left: 4px solid var(--terracotta);
+      border-radius: 12px;
+      font-family: "Playfair Display", serif;
+      font-size: 23px;
+    }
+
+    /* FUTURE, CLOSING & FOOTER */
+    .future-section { background: var(--green); color: white; }
+    .future-section .eyebrow { color: #d9e1d0; }
+    .closing-section { text-align: center; }
+    .closing-intro { margin: 20px auto; }
+
+    .site-footer {
+      background: #252e24;
+      color: white;
+      padding: 35px 20px;
+      text-align: center;
+    }
+    .site-footer p { color: #c6cdbd; font-size: 13px; }
+
+    /* MOBILE */
+    @media (max-width: 800px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        right: 0;
+        background: var(--paper);
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; }
+      .app-grid, .journey-grid, .team-grid, .showcase-grid, .impact-grid {
+        grid-template-columns: 1fr;
+      }
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<!-- ==========================================
+     END OF SECTION 1 OF 4 (HEAD & CSS)
+     ========================================== -->
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <img src="assets/images/app-logo.jpg" alt="App logo">
+        Our Story, Our Impact
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">☰</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="#home">Home</a>
+        <a href="#edfarm">Ed Farm</a>
+        <a href="#team">Our Team</a>
+        <a href="#big-idea">Our Big Idea</a>
+        <a href="#app">The App</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#journey">Our Journey</a>
+        <a href="#impact">Our Impact</a>
+      </nav>
+    </div>
+  </header>
+  <!-- END OF NAVIGATION -->
+
+  <main>
+    <!-- 1. HERO / HOME -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-kicker">Four people. One idea. A community in mind.</span>
+          <h1>Good ideas grow when they're <span>rooted in community.</span></h1>
+          <p class="hero-description">
+            What started as an eight-week learning experience became something bigger: a shared commitment to making community resources easier to discover, understand and access.
+          </p>
+          <a href="#team" class="button">Meet the Team</a>
+          <a href="#app" class="button">Meet the App</a>
+        </div>
+      </div>
+    </section>
+    <!-- END OF HERO / HOME -->
+
+    <!-- 2. ED FARM -->
+    <section id="edfarm">
+      <div class="container">
+        <span class="eyebrow">The experience that brought us together</span>
+        <h2 class="section-title">Eight weeks. A lifetime of skills to build on.</h2>
+        <div class="card">
+          <h3>Ed Farm Apple Foundation Program</h3>
+          <p>
+            Our journey began as part of Ed Farm's eight-week Apple Foundation Program, where we stepped into the world of technology, creativity and collaborative problem-solving.
+          </p>
+          <p>
+            Through Challenge-Based Learning, brainstorming, design thinking, Keynote presentations and Kanban planning, we learned how to take an idea from a question to a working concept.
+          </p>
+          <p>
+            We strengthened communication, leadership, adaptability and teamwork while learning to approach challenges from different perspectives.
+          </p>
+          <a href="https://edfarm.org" target="_blank" rel="noopener noreferrer" class="button">
+            Explore Ed Farm
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- END OF ED FARM -->
+
+    <!-- 3. OUR TEAM -->
+    <section id="team" class="section-alt">
+      <div class="container">
+        <span class="eyebrow">The people behind the purpose</span>
+        <h2 class="section-title">Four minds. Four strengths. One shared goal.</h2>
+        <p class="section-intro">
+          Every great idea needs different perspectives. Our team brought together project management, development, research and design.
+        </p>
+        <div class="team-grid" id="team-grid"></div>
+      </div>
+    </section>
+    <!-- END OF OUR TEAM -->
+
+    <!-- 4. OUR BIG IDEA -->
+    <section class="big-idea" id="big-idea">
+      <div class="container">
+        <span class="eyebrow">The question that started it all</span>
+        <h2>"How can we provide effective support that is accessible to all communities?"</h2>
+        <p>
+          We didn't just want to create another app. We wanted to address the gap between the resources that exist and the people who need them.
+        </p>
+      </div>
+    </section>
+    <!-- END OF OUR BIG IDEA -->
+
+    <!-- 5. THE APP -->
+    <section id="app">
+      <div class="container">
+        <span class="eyebrow">A little about what we're building</span>
+        <h2 class="section-title">One hub. Less searching. More connecting.</h2>
+        <div class="app-grid">
+          <div class="app-logo">
+            <img src="assets/images/app-logo.jpg" alt="Our app logo">
+          </div>
+          <div class="app-copy">
+            <h3>Resources should be easy to find, not overwhelming.</h3>
+            <p>
+              Our app brings community resources together in one organized, easy-to-use space. Instead of overwhelming users with information, we focus on making each resource clear, useful and accessible.
+            </p>
+            <p>
+              Users can explore by category, filter by subcategory or simply browse. Each resource includes an overview, eligibility information, application guidance and a direct website link.
+            </p>
+            <p>
+              Users can also save favourites for later. Our goal is to make finding support feel less complicated and help more people connect with opportunities available to them.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END OF THE APP -->
+<!-- ==========================================
+     END OF SECTION 2 OF 4 (BODY PART 1)
+     ========================================== -->
+    <!-- 6. APP SHOWCASE -->
+    <section id="showcase" class="section-alt">
+      <div class="container">
+        <span class="eyebrow">A closer look at what we're creating</span>
+        <h2 class="section-title">From idea to application.</h2>
+        <p class="section-intro">
+          Explore the visual identity, design direction and application experience behind our project.
+        </p>
+
+         <div class="showcase-card">
+          <h3>See the App in Action</h3>
+          <video src="assets/videos/app-demo.mp4" controls playsinline class="demo-video">
+            Your browser does not support video playback.
+          </video>
+          <p class="muted">A demonstration of our community resource application.</p>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="showcase-card">
+            <h3>Our Brand Identity</h3>
+            <img src="assets/images/brand-kit.jpg" alt="Our application brand kit">
+            <p class="muted">The visual identity and creative direction behind our application.</p>
+          </article>
+          <article class="showcase-card">
+            <h3>High-Fidelity App Design</h3>
+            <img src="assets/images/hi-fi-app.jpg" alt="High fidelity app screens">
+            <p class="muted">A look at our application interface and the experience we're designing for users.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- END OF APP SHOWCASE -->
+
+    <!-- 7. OUR JOURNEY -->
+    <section id="journey">
+      <div class="container">
+        <span class="eyebrow">More than an eight-week program</span>
+        <h2 class="section-title">How the idea took root</h2>
+        <p class="section-intro">
+          Through Ed Farm's Apple Foundation Program, we learned to turn questions into ideas, ideas into prototypes, and collaboration into something real.
+        </p>
+        <div class="journey-grid">
+          <article class="journey-card">
+            <div class="journey-number">01</div>
+            <h3>Start with a Question</h3>
+            <p>We used brainstorming, design thinking and challenge-based learning to understand a community need.</p>
+          </article>
+          <article class="journey-card">
+            <div class="journey-number">02</div>
+            <h3>Build Together</h3>
+            <p>With four different roles, we used Keynote, Kanban planning and technology skills to shape our idea into an app.</p>
+          </article>
+          <article class="journey-card">
+            <div class="journey-number">03</div>
+            <h3>Keep Growing</h3>
+            <p>The eight weeks ended, but our work didn't. We chose to continue developing our app.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- END OF OUR JOURNEY -->
+
+    <!-- 8. BRAIN ANIMAL / INSPIRATION -->
+    <section id="inspiration" class="section-alt">
+      <div class="container">
+        <span class="eyebrow">Where creativity met purpose</span>
+        <h2 class="section-title">It started with a little imagination.</h2>
+        <div class="card">
+          <h3>A creative idea became our foundation.</h3>
+          <p>
+            Our brain animal exercise helped us think differently, recognize our strengths and approach our challenge with creativity.
+          </p>
+          <p>
+            We used that inspiration to shape the identity behind our app: <strong>Cultivating Outreach, Diversity and Equity.</strong>
+          </p>
+          <p>
+            For us, it represents more than a name. It reflects the belief that every community deserves to be seen, supported and connected to opportunities.
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- END OF BRAIN ANIMAL / INSPIRATION -->
+
+    <!-- 9. COMMUNITY IMPACT -->
+    <section id="impact">
+      <div class="container">
+        <span class="eyebrow">The reason behind the work</span>
+        <h2 class="section-title">Technology means more when people come first.</h2>
+        <p class="section-intro">
+          Resources may exist, but finding them isn't always easy. Information can be scattered, confusing or difficult to navigate. We wanted to help change that.
+        </p>
+        <div class="impact-grid">
+          <article class="card">
+            <h3>Community</h3>
+            <p>Bringing resources together to help individuals and families discover support within their communities.</p>
+          </article>
+          <article class="card">
+            <h3>Diversity</h3>
+            <p>Recognizing that communities have different needs and access to helpful information should not be limited.</p>
+          </article>
+          <article class="card">
+            <h3>Equity</h3>
+            <p>Making it easier for people to find and understand opportunities and resources that may support them.</p>
+          </article>
+        </div>
+        <div class="impact-statement">
+          "We're not just organizing information. We're creating a starting point for connection, opportunity and support."
+        </div>
+      </div>
+    </section>
+    <!-- END OF COMMUNITY IMPACT -->
+
+    <!-- 10. OUR FUTURE -->
+    <section id="future" class="future-section">
+      <div class="container">
+        <span class="eyebrow">The story doesn't stop here</span>
+        <h2 class="section-title">Eight weeks brought us together. Our dedication keeps us going.</h2>
+        <p>
+          When the program ended, we made a choice: we weren't ready to walk away from something we believed could make a difference.
+        </p>
+        <p>
+          We decided to continue working on our app beyond the eight weeks, developing our ideas, strengthening our skills and exploring how we can make the experience even better for the communities we hope to serve.
+        </p>
+        <p>
+          What began as a learning experience has grown into a shared commitment. We're still learning, still building and still finding ways to turn our idea into meaningful impact.
+        </p>
+        <p>Four team members. One shared purpose. And a journey still growing.</p>
+      </div>
+    </section>
+    <!-- END OF OUR FUTURE -->
+
+    <!-- 11. CLOSING -->
+    <section class="closing-section">
+      <div class="container">
+        <span class="eyebrow">Still growing. Still building.</span>
+        <h2 class="section-title">Because access to opportunity should never be out of reach.</h2>
+        <p class="section-intro closing-intro">
+          Thank you for being part of our story. This is only the beginning.
+        </p>
+        <a href="#home" class="button">Back to the Beginning</a>
+      </div>
+    </section>
+    <!-- END OF CLOSING -->
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <h3>Our Story, Our Impact</h3>
+      <p>Built with purpose by Shanetta Howard, Moesha Woods, Laria (Jamilah) Stinson and Amber S. Jones.</p>
+      <p>Ed Farm Apple Foundation Program · 2026</p>
+      <p>© 2026 Our Team. All rights reserved.</p>
+    </div>
+  </footer>
+  <!-- END OF FOOTER -->
+<!-- ==========================================
+     END OF SECTION 3 OF 4 (BODY PART 2 & FOOTER)
+     ========================================== -->
+  <!-- ==========================================
+       EASY EDITING AREA
+       UPDATE TEAM INFORMATION HERE
+       ========================================== -->
+  <script>
+    const SITE_CONTENT = {
+      team: [
+        {
+          name: "Shanetta Howard",
+          role: "Project Manager",
+          personalBio: "Shanetta Howard is an international engineering professional with over 20 years of nuclear power experience and a documented background in equipment reliability, systems engineering, project management, and causal analysis. She has a proven ability to streamline existing operations, envision new concepts, and enhance performance necessities, while providing consistent follow-through in developing, guiding, and executing tasks to ensure equipment reliability.",
+          roleBio: "Shanetta helped keep our team organized, focused and moving forward. She brought structure to our ideas, encouraged collaboration and helped turn our shared goals into actionable steps throughout the development process.",
+          technicalSkills: [
+            "Project Management",
+            "Systems Engineering",
+            "Equipment Reliability",
+            "Causal Analysis",
+            "Kanban",
+            "Keynote",
+            "Challenge-Based Learning",
+            "Presentation Design"
+          ],
+          softSkills: [
+            "Leadership",
+            "Organization",
+            "Communication",
+            "Team Coordination",
+            "Process Improvement",
+            "Problem-Solving"
+          ],
+          education: [],
+          certifications: [],
+          linkedin: ""
+        },
+
+        {
+          name: "Moesha Woods",
+          role: "Developer",
+          personalBio: "Moesha Woods is a Computer Science professional with a background in software engineering, research, data analysis and application development. She earned a Bachelor of Science in Computer Science with a concentration in Software Engineering from the University of Michigan–Flint and is pursuing a Master of Science in Computer Science, expected in 2027. Her experience includes collaborative research, software development, mobile application prototyping and scientific data analysis. She is passionate about machine learning, data science, cloud computing and developing accessible, user-centered technology solutions.",
+          roleBio: "Moesha brought the idea closer to reality through technology and development. With a background in computer science and software engineering, she contributed technical knowledge, explored app functionality and helped shape the experience the team wanted users to have.",
+          technicalSkills: [
+            "Swift",
+            "iOS Development",
+            "Python",
+            "Java",
+            "JavaScript",
+            "HTML/CSS",
+            "GitHub",
+            "Machine Learning",
+            "Data Science",
+            "AWS"
+          ],
+          softSkills: [
+            "Critical Thinking",
+            "Problem-Solving",
+            "Adaptability",
+            "Collaboration",
+            "Creativity"
+          ],
+          education: [
+            "Master of Science in Computer Science — Expected 2027",
+            "Bachelor of Science in Computer Science, Software Engineering Concentration — University of Michigan–Flint, 2019"
+          ],
+          certifications: [
+            "AWS Cloud Foundations — Earned December 2026",
+            "Pega Certified System Architect — March 2020",
+            "Ed Farm Apple Foundation Program — 2026"
+          ],
+          linkedin: "https://linkedin.com",
+          portfolio: "https://github.io"
+        },
+
+        {
+          name: "Laria (Jamilah) Stinson",
+          role: "Researcher",
+          personalBio: "Laria (Jamilah) Stinson is a trained legal advocate, compliance and business operations professional with over 20 years of diverse professional experience. A graduate of Alabama A&M University and Samford University's Paralegal Studies program, she brings a multidisciplinary perspective to leadership, strategic thinking and organizational development. As the Founder and Director of Express-O of Love Diaper Bank, Laria is committed to addressing community needs, cultivating meaningful partnerships and empowering families. Her passion for leadership, technology and professional development is rooted in the belief that knowledge creates opportunity, purposeful leadership inspires change, and service strengthens communities.",
+          motto: "Leading with Purpose. Serving with Passion.",
+          roleBio: "Jamilah helped ground our idea in research and real-world needs. Her role focused on exploring community resources, gathering information and helping ensure that the content we provide is meaningful, relevant and useful to the people we hope to reach.",
+          technicalSkills: [
+            "Resource Research",
+            "Data Collection",
+            "Information Analysis",
+            "Keynote",
+            "Digital Research"
+          ],
+          softSkills: [
+            "Attention to Detail",
+            "Curiosity",
+            "Communication",
+            "Critical Thinking",
+            "Organization"
+          ],
+          education: [],
+          certifications: [],
+          linkedin: ""
+        },
+
+        {
+          name: "Amber S. Jones",
+          role: "UI Designer",
+          personalBio: "Amber S. Jones is a Birmingham-based IT professional and aspiring educator with a multidisciplinary background in technology, healthcare and science. She currently works as an IT substitute for Birmingham City Schools and serves as the in-house technician at A.H. Parker High School. Holding an associate degree in pre-nursing, Amber is currently pursuing her bachelor's degree in secondary education with a focus on biology. Known as a driven, outgoing team player who is always eager to learn, she combines analytical problem-solving with a user-first design approach.",
+          roleBio: "Amber helped bring our idea to life visually. Her focus was creating an experience that feels welcoming, clear and easy to navigate. She helped keep the user at the center of our design decisions so that finding support never feels overwhelming.",
+          technicalSkills: [
+            "UI Design",
+            "Keynote",
+            "Wireframing",
+            "Prototyping",
+            "Visual Design"
+          ],
+          softSkills: [
+            "Creativity",
+            "Empathy",
+            "Collaboration",
+            "Communication",
+            "Attention to Detail"
+          ],
+          education: [
+            "Associate Degree in Pre-Nursing",
+            "Bachelor's Degree in Secondary Education (Biology) — In Progress"
+          ],
+          certifications: [],
+          linkedin: ""
+        }
+      ]
+    };
+
+    /* ==========================================
+       AUTOMATIC TEAM CARD DISPLAY
+       ========================================== */
+    const teamGrid = document.getElementById("team-grid");
+
+    SITE_CONTENT.team.forEach(member => {
+      const technicalTags = member.technicalSkills.map(skill => `<span>${skill}</span>`).join("");
+      const softTags = member.softSkills.map(skill => `<span>${skill}</span>`).join("");
+
+      const mottoHtml = member.motto
+        ? `<p class="team-motto">"${member.motto}"</p>`
+        : "";
+
+      const personalBio = member.personalBio && member.personalBio.trim()
+        ? `<div class="personal-bio">
+             <h4>About ${member.name}</h4>
+             <p>${member.personalBio.trim()}</p>
+             ${mottoHtml}
+           </div>`
+        : "";
+
+      const educationHtml = member.education && member.education.length
+        ? `<h4>Education</h4>
+           <ul class="team-list">${member.education.map(item => `<li>${item}</li>`).join("")}</ul>`
+        : "";
+
+      const certificationsHtml = member.certifications && member.certifications.length
+        ? `<h4>Certifications</h4>
+           <ul class="team-list">${member.certifications.map(item => `<li>${item}</li>`).join("")}</ul>`
+        : "";
+
+      const linkedinLink = member.linkedin && member.linkedin.trim()
+        ? `<a class="linkedin-link" href="${member.linkedin}" target="_blank" rel="noopener noreferrer">Connect on LinkedIn →</a>`
+        : "";
+
+      const portfolioLink = member.portfolio && member.portfolio.trim()
+        ? `<a class="linkedin-link" href="${member.portfolio}" target="_blank" rel="noopener noreferrer">View Professional Portfolio →</a>`
+        : "";
+
+      const card = document.createElement("article");
+      card.className = "team-card";
+      card.innerHTML = `
+        <span class="team-role">${member.role}</span>
+        <h3>${member.name}</h3>
+        <p class="team-bio">${member.roleBio}</p>
+        <h4>Technical Skills</h4>
+        <div class="team-tags">${technicalTags}</div>
+        <h4>Soft Skills</h4>
+        <div class="team-tags soft">${softTags}</div>
+        ${personalBio}
+        ${educationHtml}
+        ${certificationsHtml}
+        ${linkedinLink}
+        ${portfolioLink}
+      `;
+      teamGrid.appendChild(card);
+    });
+
+    /* ==========================================
+       MOBILE NAVIGATION
+       ========================================== */
+    const toggle = document.getElementById("menu-toggle");
+    const nav = document.getElementById("nav-links");
+
+    toggle.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", isOpen);
+      toggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.textContent = "☰";
+      });
+    });
+  </script>
+</body>
+</html>
